@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chicken Gun 3D - Battle Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <div id="vignette"></div>
+        <!-- Main Menu -->
+        <div id="main-menu" class="ui-overlay active">
+            <div class="menu-content">
+                <h1 class="game-title">CHICKEN <span class="accent">GUN</span> 3D</h1>
+                <div class="character-preview" id="menu-character-preview"></div>
+
+                <div class="menu-buttons">
+                    <button id="btn-play-offline" class="btn primary">OFFLINE BATTLE</button>
+                    <button id="btn-play-multi" class="btn secondary">MULTIPLAYER</button>
+                    <button id="btn-shop" class="btn secondary">SHOP</button>
+                    <button id="btn-settings" class="btn secondary">SETTINGS</button>
+                </div>
+
+                <div class="user-stats">
+                    <div class="stat"><img src="/coin.png" class="icon" /> <span id="coin-count">1500</span></div>
+                    <div class="stat"><img src="/level.png" class="icon" /> LVL <span id="user-level">5</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop Menu -->
+        <div id="shop-menu" class="ui-overlay">
+            <div class="shop-content">
+                <button class="btn-back" id="btn-shop-back">← BACK</button>
+                <h2>CHICKEN SHOP</h2>
+                <div class="shop-tabs">
+                    <button class="shop-tab active">SKINS</button>
+                    <button class="shop-tab">GUNS</button>
+                    <button class="shop-tab">HATS</button>
+                </div>
+                <div class="shop-grid" id="shop-items">
+                    <!-- Items will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Server List Menu -->
+        <div id="servers-menu" class="ui-overlay">
+            <div class="shop-content">
+                <button class="btn-back" id="btn-servers-back">← BACK</button>
+                <h2>GLOBAL SERVERS</h2>
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <h3>USA EAST #1</h3>
+                        <p>Players: 18/20</p>
+                        <button class="btn primary" style="width: 100%; margin-top: 1rem;">JOIN</button>
+                    </div>
+                    <div class="shop-item">
+                        <h3>EUROPE WEST #4</h3>
+                        <p>Players: 12/20</p>
+                        <button class="btn primary" style="width: 100%; margin-top: 1rem;">JOIN</button>
+                    </div>
+                    <div class="shop-item">
+                        <h3>ASIA TOKYO #2</h3>
+                        <p>Players: 5/20</p>
+                        <button class="btn primary" style="width: 100%; margin-top: 1rem;">JOIN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="game-hud" class="ui-overlay">
+            <div class="health-bar-container">
+                <div class="health-fill" id="health-fill"></div>
+                <span class="health-text">100 / 100</span>
+            </div>
+
+            <div class="ammo-counter">
+                <span id="ammo-current">30</span> / <span id="ammo-total">120</span>
+            </div>
+
+            <div class="kill-feed" id="kill-feed"></div>
+
+            <div class="crosshair"></div>
+
+            <div class="pause-menu-hint">ESC to Pause</div>
+        </div>
+
+        <canvas id="game-canvas"></canvas>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
